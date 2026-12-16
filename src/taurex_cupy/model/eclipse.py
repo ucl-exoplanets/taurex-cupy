@@ -47,8 +47,8 @@ def gen_partial_kernal(ngauss, nlayers, grid_size):
             double _dtau = dtau[layer*{grid_size} + i];
             double _layer_tau = layer_tau[layer*{grid_size} + i];
             double _BB = BB[layer*{grid_size} + i]*{1.0 / PI};
-            layer_tau[layer*{grid_size} + i] = exp(-_layer_tau) - exp(-_dtau);
             _dtau += _layer_tau;
+            layer_tau[layer*{grid_size} + i] = exp(-_layer_tau) - exp(-_dtau);
 
         """
     for idx, mu in enumerate(mu_quads):
@@ -161,7 +161,7 @@ class EmissionCudaModel(SimpleForwardModel):
         self._start_layer = cp.arange(self.nLayers, dtype=np.int32) + 1
         self._end_layer = cp.full_like(self._start_layer, self.nLayers)
 
-        self._start_dtau = cp.arange(self.nLayers)
+        self._start_dtau = cp.arange(self.nLayers, dtype=cp.int32)
         self._end_dtau = self._start_dtau + 1
 
         self._dz = cp.zeros(
