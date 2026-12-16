@@ -49,12 +49,12 @@ def test_contribute_cuda():
     density_gpu = cp.asarray(density)
     tau_gpu = cp.zeros((NLAYERS, WNGRID))
     path_gpu = cp.asarray(path)
-    start_k_gpu = cp.asarray(start_k)
-    end_k_gpu = cp.asarray(end_k)
+    start_k_gpu = cp.asarray(start_k, dtype=cp.int32)
+    end_k_gpu = cp.asarray(end_k, dtype=cp.int32)
     cuda_contribute_tau(
         start_k_gpu,
         end_k_gpu,
-        cp.zeros(NLAYERS),
+        cp.zeros(NLAYERS, dtype=cp.int32),
         sigma_gpu,
         density_gpu,
         path_gpu,
@@ -90,12 +90,12 @@ def test_contribute_cuda_offset():
     density_gpu = cp.asarray(density)
     tau_gpu = cp.zeros((NLAYERS, WNGRID))
     path_gpu = cp.asarray(path)
-    start_k_gpu = cp.asarray(start_k)
-    end_k_gpu = cp.asarray(end_k)
+    start_k_gpu = cp.asarray(start_k, dtype=cp.int32)
+    end_k_gpu = cp.asarray(end_k, dtype=cp.int32)
     cuda_contribute_tau(
         start_k_gpu,
         end_k_gpu,
-        cp.zeros(NLAYERS),
+        cp.zeros(NLAYERS, dtype=cp.int32),
         sigma_gpu,
         density_gpu,
         path_gpu,
